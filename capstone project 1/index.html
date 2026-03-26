@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Capstone Project: Assignment Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for logo integration */
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: #ffffff20;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .logo-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .project-header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 700px) {
+            .header-logo {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .logo-icon {
+                margin-bottom: 0.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <div class="project-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z"
+                            stroke="white" stroke-width="1.5" fill="none" />
+                        <path d="M8 7H16M8 11H14M8 15H12" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                        <circle cx="18" cy="15" r="2" fill="white" stroke="white" stroke-width="1.2" />
+                    </svg>
+                </div>
+                <div>
+                    <h1>Capstone Studio · Assignment Flow</h1>
+                    <p>Wireframe planning | responsive grid | DOM + validation | dynamic UI | localStorage persistence
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIREFRAMES + FEATURE BREAKDOWN (explicit planning section) -->
+        <div class="planning-panel">
+            <div class="wireframe-card">
+                <h3>Wireframes & Responsive Layout</h3>
+                <div class="wireframe-visual">
+                    <div class="wf-row">
+                        <div class="wf-block">HEADER (sticky brand)</div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-block">FORM CARD (add / edit)</div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-block">FILTER + STATS (control bar)</div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-block">CARDS GRID (auto-fit, minmax 280px)</div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-block">Mobile: single column → tablet/desktop: 2–3 cols</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.7rem; margin-top: 8px;">CSS Grid + Flexbox | Breakpoints: 700px, 480px</p>
+            </div>
+            <div class="features-card">
+                <h3>Feature Breakdown (Part 1–3)</h3>
+                <ul>
+                    <li>DOM manipulation & dynamic render</li>
+                    <li>Form validation (non-empty, due date)</li>
+                    <li>Add / Edit / Delete / Toggle complete</li>
+                    <li>localStorage persistence (auto-save)</li>
+                    <li>Filter (All / Pending / Completed)</li>
+                    <li>Real-time counters & dynamic UI</li>
+                    <li>Fully responsive layout</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- FORM with validation & dynamic mode (add/edit) -->
+            <div class="form-card">
+                <div class="form-title">
+                    <span>Assignment manager</span>
+                    <span id="formModeBadge"
+                        style="font-size:0.7rem; background:#eef3f7; padding:0.2rem 0.8rem; border-radius:40px;">ADD
+                        MODE</span>
+                </div>
+                <form id="assignmentForm" novalidate>
+                    <div class="assignment-form">
+                        <div class="input-group">
+                            <label>Title *</label>
+                            <input type="text" id="titleInput" placeholder="e.g., Design wireframes" autocomplete="off">
+                            <div id="titleError" class="error-msg"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Due Date *</label>
+                            <input type="date" id="dueDateInput">
+                            <div id="dateError" class="error-msg"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Priority</label>
+                            <select id="prioritySelect">
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn">Add Assignment</button>
+                            <button type="button" id="cancelEditBtn" class="secondary" style="display: none;">Cancel
+                                Edit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- FILTER & STATS (dynamic) -->
+            <div class="filter-bar">
+                <div class="filter-buttons">
+                    <button data-filter="all" class="filter-btn active">All</button>
+                    <button data-filter="pending" class="filter-btn">Pending</button>
+                    <button data-filter="completed" class="filter-btn">Completed</button>
+                </div>
+                <div class="stats" id="statsDisplay">0 tasks | 0 pending</div>
+            </div>
+
+            <!-- Cards container: dynamic UI -->
+            <div id="assignmentsContainer" class="assignments-grid">
+                <div class="empty-state">No assignments yet. Add your first task above!</div>
+            </div>
+        </div>
+        <footer>
+            Capstone Project • Part 1 (wireframes/responsive/validation/DOM) + Part 3 (localStorage persistence) •
+            Data stays after refresh
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
